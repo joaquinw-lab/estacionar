@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root { color-scheme: light; }
+
+  html, body, #root { height: 100%; }
+
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+
+  /* Foco visible siempre, sin halos en clics con mouse */
+  :focus-visible {
+    outline: 2px solid #2563EB;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  ::placeholder { @apply text-muted; }
+}
+
+@layer components {
+  .card { @apply bg-surface rounded-2xl shadow-card border border-hairline; }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 h-11
+           text-sm font-semibold transition-all duration-150 active:scale-[.98]
+           disabled:opacity-50 disabled:pointer-events-none select-none;
+  }
+  .btn-primary   { @apply btn bg-free text-white hover:brightness-95; }
+  .btn-secondary { @apply btn bg-surface text-ink border border-hairline hover:bg-canvas; }
+  .btn-ghost     { @apply btn text-muted hover:bg-canvas; }
+  .btn-danger    { @apply btn bg-danger text-white hover:brightness-95; }
+  .btn-blue      { @apply btn bg-garage text-white hover:brightness-95; }
+
+  .input {
+    @apply w-full h-11 px-3 rounded-xl bg-surface border border-hairline text-ink
+           placeholder:text-muted transition-colors
+           focus:border-garage focus:outline-none focus:ring-2 focus:ring-garage/20;
+  }
+  .label { @apply block text-sm font-medium text-ink mb-1.5; }
+  .hint  { @apply text-xs text-muted; }
+  .chip  { @apply inline-flex items-center gap-1.5 h-9 px-3 rounded-full text-sm font-medium
+                  border border-hairline bg-surface text-ink transition-colors; }
+  .chip-active { @apply bg-ink text-white border-ink; }
+}
+
+/* Safe areas iOS */
+.pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+.pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+
+/* MapLibre: sacamos el chrome que no usamos, mantenemos la atribución */
+.maplibregl-ctrl-attrib { font-size: 10px !important; }
+.maplibregl-ctrl-bottom-right { margin-bottom: 4px; }
+.maplibregl-canvas:focus { outline: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
